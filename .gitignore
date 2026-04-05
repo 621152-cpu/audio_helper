@@ -1,0 +1,24 @@
+# 环境与密钥
+.env
+.env.local
+*.pem
+
+# Python
+backend/.venv/
+backend/__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# 运行时上传与生成文件（含 MCP 轨迹、音频）
+backend/Storage/
+
+# 前端与根目录 npm（若存在 workspace）
+node_modules/
+frontend/node_modules/
+frontend/dist/
+*.log
+
+# 系统与 IDE
+.DS_Store
+.idea/
+.vscode/

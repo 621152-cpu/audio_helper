@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>相遇地点助手</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1 class="title">相遇地点助手</h1>
+        <p class="subtitle">
+          口述你和朋友的地点，服务端解析后会显示播报稿并尽量自动播放合成语音（开发态需后端
+          8000 + 前端 5173 代理）。
+        </p>
+      </header>
+
+      <main class="panel">
+        <section class="controls" aria-label="录音控制">
+          <button type="button" id="btn-record" class="btn btn-primary">
+            开始录音
+          </button>
+          <button type="button" id="btn-stop" class="btn btn-secondary" disabled>
+            停止并发送
+          </button>
+        </section>
+
+        <p id="status" class="status" role="status" aria-live="polite">就绪</p>
+        <p id="error" class="error" role="alert" hidden></p>
+
+        <section
+          id="narration-block"
+          class="narration-block"
+          aria-label="整合播报稿"
+          hidden
+        >
+          <h2 class="section-title">播报稿</h2>
+          <p id="narration-text" class="narration-text"></p>
+        </section>
+
+        <section class="playback" aria-label="回复播放">
+          <h2 class="section-title">语音回复</h2>
+          <audio id="reply-audio" class="reply-audio" controls preload="auto"></audio>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
